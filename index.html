@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aadi ❤️ My Love</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(45deg, #ff6a88, #ff99ac);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: red;
+    animation: float 6s linear infinite;
+    font-size: 20px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+.container {
+    margin-top: 80px;
+}
+
+h1 {
+    font-size: 45px;
+}
+
+p {
+    font-size: 20px;
+    width: 70%;
+    margin: auto;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+#yesBtn {
+    background: #ff1e56;
+    color: white;
+}
+
+#noBtn {
+    background: white;
+    color: #ff1e56;
+    position: absolute;
+}
+
+#loveMessage {
+    display: none;
+    font-size: 25px;
+    margin-top: 20px;
+    color: yellow;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>My love Aadi ❤️</h1>
+
+    <p id="typing"></p>
+
+    <h2>Aadi, do you love me? 💕</h2>
+
+    <button id="yesBtn" onclick="showLove()">YES 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 😜</button>
+
+    <div id="loveMessage">
+        Yaaayyy!!! 💍❤️  
+        Now you are officially mine forever Aadi 😘💕  
+        I Love You So Much 💖
+    </div>
+</div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Typing Effect */
+const text = "Aadi, you are my sunshine, my heartbeat, my everything. Every moment with you feels like magic. I fall for you more and more every single day. 💖";
+let i = 0;
+
+function typingEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 50);
+    }
+}
+typingEffect();
+
+/* Move NO Button */
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+/* Show Love Message */
+function showLove() {
+    document.getElementById("loveMessage").style.display = "block";
+}
+
+/* Create Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
+
